@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-br" data-bs-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${viewMode == true} ? 'Visualizar Solicitação' : (${request.id == null} ? 'Nova Solicitação' : 'Editar Solicitação')">Solicitação de Manutenção</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar bg-dark border-bottom border-body" data-bs-theme="dark">
+        <div class="container-fluid">
+             <a class="navbar-brand" th:href="@{/maintenance}">
+                <i class="bi bi-tools d-inline-block align-text-top me-2"></i>
+                Sistema de Manutenção
+            </a>
+        </div>
+    </nav>    
+
+    <main class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-light">
+                        <h1 class="card-title text-center fs-4 mb-0 py-2" th:text="${viewMode == true} ? 'Detalhes da Solicitação' : (${request.id == null} ? 'Nova Solicitação de Manutenção' : 'Editar Solicitação de Manutenção')"></h1>
+                    </div>
+                    <div class="card-body">
+                         <form method="POST" th:object="${request}" th:action="${request.id == null} ? @{/maintenance/create} : @{/maintenance/edit/{id}(id=${request.id})}" class="needs-validation" novalidate>
+                            <div class="mb-3">
+                                <label for="requesterName" class="form-label">Nome do Solicitante</label>
+                                <input type="text" class="form-control" id="requesterName" th:field="*{requesterName}"
+                                    th:errorclass="is-invalid" required th:readonly="${viewMode == true}">
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('requesterName')}" th:errors="*{requesterName}">
+                                    Erro no nome
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="problemDescription" class="form-label">Descrição do Problema</label>
+                                <textarea class="form-control" id="problemDescription" rows="4" th:field="*{problemDescription}"
+                                    th:errorclass="is-invalid" required th:readonly="${viewMode == true}"></textarea>
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('problemDescription')}" th:errors="*{problemDescription}">
+                                     Erro na descrição
+                                </div>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end" th:if="${viewMode == null or !viewMode}">
+                                <a th:href="@{/maintenance}" class="btn btn-secondary">Cancelar</a>
+                                <button type="submit" class="btn btn-primary" th:text="${request.id == null} ? 'Salvar Solicitação' : 'Atualizar Solicitação'"></button>
+                            </div>
+
+                             <div class="d-grid gap-2 d-md-flex justify-content-md-end" th:if="${viewMode == true}">
+                                <a th:href="@{/maintenance}" class="btn btn-primary">Voltar</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
